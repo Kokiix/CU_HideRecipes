@@ -1,5 +1,7 @@
 using BepInEx;
 using CUCoreLib;
+using CUCoreLib.Helpers;
+using CUCoreLib.Registries;
 using HarmonyLib;
 
 namespace RecipeHider;
@@ -13,6 +15,11 @@ public class RecipeHiderPlugin : BaseUnityPlugin
     private void Awake()
     {
         Harmony.PatchAll();
+
+        CraftingTabRegistry.Register(
+            "hidden",
+            AssetLoader.LoadUISprite("CraftmenuIcon.aseprite"),
+            "Hidden");
     }
 
     private void OnDestroy()

@@ -39,6 +39,12 @@
         <Reference Include="$(GameManagedDir)/Assembly-CSharp.dll" Publicize="true"/>
     </ItemGroup>
 
+
+    <ItemGroup>
+      <None Remove="CraftmenuIcon.aseprite" />
+      <EmbeddedResource Include="CraftmenuIcon.aseprite" />
+    </ItemGroup>
+
     <!-- debug symbols for hot reload -->
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
         <DebugType>embedded</DebugType>
