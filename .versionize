@@ -1,10 +1,10 @@
 {
   "changelog": {
     "linkTemplates": {
-      "commitLink": "https://github.com/Kokiix/CU_RecipeHider/commit/{commitSha}",
-      "issueLink": "https://github.com/Kokiix/CU_RecipeHider/issues/{issue}",
-      "prLink": "https://github.com/Kokiix/CU_RecipeHider/pull/{pr}",
-      "versionTagLink": "https://github.com/Kokiix/CU_RecipeHider/compare/{previousTag}...{currentTag}"
+      "commitLink": "https://github.com/Kokiix/CU_HideRecipes/commit/{commitSha}",
+      "issueLink": "https://github.com/Kokiix/CU_HideRecipes/issues/{issue}",
+      "prLink": "https://github.com/Kokiix/CU_HideRecipes/pull/{pr}",
+      "versionTagLink": "https://github.com/Kokiix/CU_HideRecipes/compare/{previousTag}...{currentTag}"
     }
   }
 }
