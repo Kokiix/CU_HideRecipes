@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    branches: [releases]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Required so Versionize can see tags and commit history
+          fetch-depth: 0
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.100"
+
+      - name: Install Versionize
+        run: dotnet tool install --global Versionize
+
+      - name: Run Versionize
+        id: versionize
+        continue-on-error: true
+        run: |
+          versionize \
+            --exit-insignificant-commits \
+            --commit-suffix "[skip ci]" \
+            --git-user-name "github-actions[bot]" \
+            --git-user-email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Push release commit and tag
+        if: steps.versionize.outcome == 'success'
+        run: git push --follow-tags origin releases
+
+      - name: Create GitHub Release
+        if: steps.versionize.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(git describe --tags --exact-match HEAD)
+          versionize changelog > release_notes.md
+          gh release create "$TAG" --notes-file release_notes.md
