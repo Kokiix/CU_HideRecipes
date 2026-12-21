@@ -37,6 +37,10 @@
         <PackageReference Include="Jimmyking-CUCoreLib" Version="*"/>
 
         <Reference Include="$(GameManagedDir)/Assembly-CSharp.dll" Publicize="true"/>
+        <Reference Include="$(GameManagedDir)/UnityEngine.UI.dll"/>
+        <Reference Include="$(GameManagedDir)/Newtonsoft.Json.dll"/>
+        <Reference Include="$(GameManagedDir)/Unity.TextMeshPro.dll"/>
+
     </ItemGroup>
 
 
