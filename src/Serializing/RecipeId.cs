@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 
-namespace RecipeHider.Core;
+namespace RecipeHider.Serializing;
 
 [method: JsonConstructor]
 internal readonly record struct RecipeIdentifier(string OutputId, List<RecipeItem> Ingredients)

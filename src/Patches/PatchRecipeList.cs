@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
 using RecipeHider.Components;
-using RecipeHider.Core;
+using RecipeHider.Serializing;
 using UnityEngine;
 
 namespace RecipeHider.Patches;

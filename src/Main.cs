@@ -7,7 +7,7 @@ using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using HarmonyLib;
 using Newtonsoft.Json;
-using RecipeHider.Core;
+using RecipeHider.Serializing;
 
 namespace RecipeHider;
 
@@ -23,6 +23,8 @@ public class RecipeHiderPlugin : BaseUnityPlugin
 
     private static readonly Harmony Harmony = new(MyPluginInfo.PLUGIN_GUID);
 
+    private static readonly JsonSerializerSettings JsonSettings = new();
+
     private void Awake()
     {
         HiddenCategory = CraftingTabRegistry.Register(
@@ -30,10 +32,12 @@ public class RecipeHiderPlugin : BaseUnityPlugin
             AssetLoader.LoadUISprite("CraftmenuIcon.aseprite"),
             "Hidden");
 
+        JsonSettings.Converters.Add(new QualityJsonConverter());
         if (File.Exists(FilePath))
             HiddenRecipes =
                 JsonConvert
-                    .DeserializeObject<List<KeyValuePair<RecipeIdentifier, Recipes.RecipeCategory>>>(File.ReadAllText(FilePath))
+                    .DeserializeObject<List<KeyValuePair<RecipeIdentifier, Recipes.RecipeCategory>>>(File.ReadAllText(FilePath),
+                        JsonSettings)
                     .ToDictionary(kvp => kvp.Key, kvp => kvp.Value) ?? [];
 
         Harmony.PatchAll();
@@ -42,7 +46,7 @@ public class RecipeHiderPlugin : BaseUnityPlugin
     private void OnDestroy()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
-        File.WriteAllText(FilePath, JsonConvert.SerializeObject(HiddenRecipes.ToList()));
+        File.WriteAllText(FilePath, JsonConvert.SerializeObject(HiddenRecipes.ToList(), JsonSettings));
         Harmony.UnpatchSelf();
     }
 }

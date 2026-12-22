@@ -1,5 +1,5 @@
 using System.Linq;
-using RecipeHider.Core;
+using RecipeHider.Serializing;
 using UnityEngine;
 using UnityEngine.EventSystems;
 

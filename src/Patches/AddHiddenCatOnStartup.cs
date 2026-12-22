@@ -1,6 +1,6 @@
 using System.Linq;
 using HarmonyLib;
-using RecipeHider.Core;
+using RecipeHider.Serializing;
 
 namespace RecipeHider.Patches;
 
