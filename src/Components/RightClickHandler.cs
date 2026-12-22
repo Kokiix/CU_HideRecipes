@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using System.Linq;
+using RecipeHider.Patches;
 using RecipeHider.Serializing;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -26,7 +28,9 @@ public class RightClickHandler : MonoBehaviour, IPointerClickHandler
             }
 
             PlayerCamera.main.PlayUISound(PlayerCamera.UISoundType.MiniClick);
-            PlayerCamera.main.RefreshRecipeList();
+
+            if (QolCompatHelper.Enabled) QolCompatHelper.RebuildRecipeList();
+            else PlayerCamera.main.RefreshRecipeList();
         }
     }
 }

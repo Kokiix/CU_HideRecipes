@@ -9,6 +9,9 @@
         <BepInExPluginGuid>com.koki.recipehider</BepInExPluginGuid>
         <BepInExPluginName>Recipe Hider</BepInExPluginName>
         <RootNamespace>RecipeHider</RootNamespace>
+
+
+        <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
     </PropertyGroup>
 
     <PropertyGroup>
@@ -34,13 +37,14 @@
 
 
     <ItemGroup>
-        <PackageReference Include="Jimmyking-CUCoreLib" Version="*"/>
+        <PackageReference Include="Jimmyking-CUCoreLib" Version="*" ExcludeAssets="runtime"/>
+        <PackageReference Include="Jimmyking-QoL_Unknown" Version="*" GeneratePathProperty="true" ExcludeAssets="compile;runtime"/>
 
+        <Reference Include="$(PkgJimmyking-QoL_Unknown)/lib/*/QoL Unknown.dll" Publicize="true"/>
         <Reference Include="$(GameManagedDir)/Assembly-CSharp.dll" Publicize="true"/>
         <Reference Include="$(GameManagedDir)/UnityEngine.UI.dll"/>
         <Reference Include="$(GameManagedDir)/Newtonsoft.Json.dll"/>
         <Reference Include="$(GameManagedDir)/Unity.TextMeshPro.dll"/>
-
     </ItemGroup>
 
     <ItemGroup>

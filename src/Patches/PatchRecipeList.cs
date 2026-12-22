@@ -57,6 +57,28 @@ public static class AddRightClickHandler
     }
 }
 
+[HarmonyPatch]
+public static class AddRightClickHandlerQol
+{
+    private static bool Prepare()
+    {
+        return QolCompatHelper.Enabled;
+    }
+
+    private static MethodBase TargetMethod()
+    {
+        return QolCompatHelper.SetUpRecipeRowMethodBase();
+    }
+
+    private static void Postfix(GameObject recipeBox, Recipe recipe)
+    {
+        var id = new RecipeIdentifier(recipe.result.id, recipe.items);
+        if (!recipeBox.TryGetComponent(out RightClickHandler r))
+            r = recipeBox.AddComponent<RightClickHandler>();
+        r.RecipeId = id;
+    }
+}
+
 [HarmonyPatch(typeof(Recipes), nameof(Recipes.GetVisibleRecipes))]
 public static class FilterHiddenRecipesFromNonHiddenCategories
 {

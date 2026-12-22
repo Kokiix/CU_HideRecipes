@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -8,9 +9,12 @@ using CUCoreLib.Registries;
 using HarmonyLib;
 using Newtonsoft.Json;
 using RecipeHider.Serializing;
+using UnityEngine;
+using UpdateChecker = QoL_Unknown.UpdateChecker;
 
 namespace RecipeHider;
 
+[BepInDependency(UpdateChecker.PluginGuid, BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency(CUCoreLibPlugin.GUID)]
 [BepInPlugin(MyPluginInfo.PLUGIN_GUID, MyPluginInfo.PLUGIN_NAME, MyPluginInfo.PLUGIN_VERSION)]
 public class RecipeHiderPlugin : BaseUnityPlugin
@@ -24,6 +28,9 @@ public class RecipeHiderPlugin : BaseUnityPlugin
     private static readonly Harmony Harmony = new(MyPluginInfo.PLUGIN_GUID);
 
     private static readonly JsonSerializerSettings JsonSettings = new();
+
+
+    private bool _kokiDebug;
 
     private void Awake()
     {
@@ -41,6 +48,23 @@ public class RecipeHiderPlugin : BaseUnityPlugin
                     .ToDictionary(kvp => kvp.Key, kvp => kvp.Value) ?? [];
 
         Harmony.PatchAll();
+
+        if (Environment.CommandLine.Contains("--koki-debug"))
+            _kokiDebug = true;
+    }
+
+    private void Update()
+    {
+        if (!_kokiDebug) return;
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+        }
     }
 
     private void OnDestroy()
