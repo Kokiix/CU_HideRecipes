@@ -78,15 +78,3 @@ public static class AddRightClickHandlerQol
         r.RecipeId = id;
     }
 }
-
-[HarmonyPatch(typeof(Recipes), nameof(Recipes.GetVisibleRecipes))]
-public static class FilterHiddenRecipesFromNonHiddenCategories
-{
-    private static void Postfix(ref List<Recipe> __result)
-    {
-        if (PlayerCamera.main.selectedRecipeCategory != RecipeHiderPlugin.HiddenCategory && __result != null)
-            __result.RemoveAll(recipe => recipe != null &&
-                                         RecipeHiderPlugin.HiddenRecipes.ContainsKey(new RecipeIdentifier(recipe.result.id,
-                                             recipe.items)));
-    }
-}
