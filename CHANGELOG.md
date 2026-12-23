@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [versionize](https://github.com/versionize/versionize) for commit guidelines.
 
+<a name="1.0.1"></a>
+## [1.0.1](https://github.com/Kokiix/CU_HideRecipes/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+### Bug Fixes
+
+* add converter for properly deserializing quality type ([1b83e93](https://github.com/Kokiix/CU_HideRecipes/commit/1b83e93fe6ce3b718c3e6141b1ab116cd82d025f))
+* compat with QOL unknown ([22d935c](https://github.com/Kokiix/CU_HideRecipes/commit/22d935ca230efe2ffdb9708907b8046465d75ff5))
+
 <a name="1.0.0"></a>
 ## [1.0.0](https://github.com/Kokiix/CU_RecipeHider/compare/v1.0.0...v1.0.0) (2026-12-21)
 
